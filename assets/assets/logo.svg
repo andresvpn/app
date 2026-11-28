@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="InfinyStream">
+  <rect x="0" y="0" width="512" height="512" rx="128" ry="128" fill="#FFFFFF"/>
+  <path d="M185 195 L185 317 C185 347 205 362 230 348 L348 272 C370 260 370 252 348 240 L230 164 C205 150 185 165 185 195 Z"
+        fill="#212325" stroke="#212325" stroke-width="54" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

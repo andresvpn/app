@@ -1,39 +1,95 @@
 {
-  "version": "1.0.0",
-  "enlace_android": "",
+  "schema_version": 2,
+  "version": "3.0.0",
+  "enlace_android": "https://app.infinystream.site/apk/",
+  "telegram": "https://t.me/InfinyStream_oficial",
+  "donacion": {
+    "activo": true,
+    "paypal": "https://paypal.me/InfinyStream",
+    "texto": "Ayudanos a mantener el catálogo y los servidores. Cada aporte suma."
+  },
+  "api": {
+    "base": "https://app.infinystream.site/api",
+    "token": "infst2026app7f3c9e1"
+  },
+  "share": {
+    "enabled": true,
+    "link_mode": "https",
+    "domain": "app.infinystream.site",
+    "base_url": "https://app.infinystream.site/movie/",
+    "serie_base_url": "https://app.infinystream.site/serie/",
+    "android_package": "com.andres.infinystream",
+    "custom_scheme": "infinystream:",
+    "clipboard_detect": true
+  },
+  "streak": {
+    "enabled": true,
+    "min_minutes": 5,
+    "reminder_hour": 20,
+    "freezes_per_month": 1,
+    "milestones": [3, 7, 14, 30, 60, 100],
+    "modos": [
+      {
+        "id": "clasico",
+        "nombre": "Clásico",
+        "descripcion": "Un día, una sesión",
+        "min_minutes": 5,
+        "icono": "flame"
+      },
+      {
+        "id": "maraton",
+        "nombre": "Maratón",
+        "descripcion": "Sesión larga de 25 min",
+        "min_minutes": 25,
+        "icono": "bolt"
+      },
+      {
+        "id": "explorador",
+        "nombre": "Explorador",
+        "descripcion": "Descubrí algo nuevo",
+        "min_minutes": 10,
+        "icono": "compass"
+      }
+    ],
+    "estilos": [
+      {
+        "id": "cine",
+        "nombre": "Cine",
+        "descripcion": "Carrete fantasma",
+        "mascota": "reel"
+      },
+      {
+        "id": "robot",
+        "nombre": "Robot",
+        "descripcion": "Minimalista",
+        "mascota": "robot"
+      },
+      {
+        "id": "fantasma",
+        "nombre": "Fantasma",
+        "descripcion": "Nocturno",
+        "mascota": "ghost"
+      }
+    ]
+  },
   "app": {
     "app_name": "InfinyStream",
-    "descripcion": "Reproductor de películas en streaming.",
+    "descripcion": "Películas y series sin límites.",
     "sociales": [
       {
         "red": "Telegram",
         "icono": "telegram",
-        "url": "https://t.me/infinystream"
-      },
-      {
-        "red": "YouTube",
-        "icono": "youtube",
-        "url": ""
+        "url": "https://t.me/InfinyStream_oficial"
       }
     ]
   },
-  "ads": {
-    "ads_active": true,
-    "provider": "startio",
-      "startio": {
-        "app_id": "207332846",
-        "test_ads": false
-      },
-    "formats": {
-      "rewarded_before_play": {
-        "enabled": true
-      },
-      "interstitial": {
-        "enabled": true
-      },
-      "banner": {
-        "enabled": true
-      }
+  "notifications": [
+    {
+      "id": "welcome",
+      "type": "news",
+      "date": "2026-08-14",
+      "title": "¡Bienvenido a InfinyStream!",
+      "message": "Explorá el catálogo de películas y series. Los avisos importantes aparecerán acá."
     }
-  }
+  ]
 }
