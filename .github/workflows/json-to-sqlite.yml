@@ -1,0 +1,78 @@
+name: JSON a SQLite
+
+# Convierte peliculas.json + series.json en las 4 BD SQLite del catálogo.
+# No hay servidor propio: corre en GitHub Actions (gratis en repo público) y
+# publica el resultado en main/db/ y en el visor de gh-pages/.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'peliculas.json'
+      - 'series.json'
+      - 'tools/json_to_sqlite.php'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: json-to-sqlite
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (todas las ramas)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: PHP con SQLite
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3
+          coverage: none
+          tools: none
+
+      - name: Convertir JSON -> SQLite
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/sqlite-out"
+          php -d memory_limit=1G tools/json_to_sqlite.php \
+              peliculas.json series.json "$RUNNER_TEMP/sqlite-out" db
+          ls -lh "$RUNNER_TEMP/sqlite-out"
+
+      - name: Publicar BD en main/db
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p db
+          cp "$RUNNER_TEMP/sqlite-out"/* db/
+          git add db/
+          if git diff --cached --quiet; then
+            echo "Las BD ya estaban al dia" >> "$GITHUB_STEP_SUMMARY"
+          else
+            git commit -m "SQLite regenerado desde JSON [skip ci]"
+            git push origin HEAD:main
+            echo "BD SQLite publicadas en main/db" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Sincronizar visor (gh-pages)
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          git checkout -B gh-pages origin/gh-pages
+          mkdir -p catalogo/db
+          cp "$RUNNER_TEMP/sqlite-out"/*.db catalogo/db/
+          cp "$RUNNER_TEMP/sqlite-out"/*.json catalogo/
+          git add catalogo/
+          if git diff --cached --quiet; then
+            echo "El visor ya estaba al dia" >> "$GITHUB_STEP_SUMMARY"
+          else
+            git commit -m "Catalogo SQLite actualizado desde JSON"
+            git push origin HEAD:gh-pages
+            echo "Visor actualizado en /catalogo/" >> "$GITHUB_STEP_SUMMARY"
+          fi

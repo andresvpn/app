@@ -38,11 +38,31 @@ Abre las `.db` **directamente en el navegador** con SQLite compilado a WASM
 sinopsis de las series y los capítulos dentro de un contenedor de altura fija
 con scroll vertical (una temporada de 200–366 capítulos no estira la página).
 
-## Regenerar
+## Regenerar desde los JSON (flujo automático)
+
+`tools/json_to_sqlite.php` convierte `peliculas.json` + `series.json` en estas
+4 BD. El workflow `.github/workflows/json-to-sqlite.yml` lo ejecuta en GitHub
+Actions **sin ningún servidor** cuando cambian los JSON (o a mano desde el
+panel administrativo) y publica el resultado en `db/` y en el visor de
+`gh-pages/catalogo/`.
 
 ```bash
-# 1) extraer el zip (WinZip AES-256, password 1234)
-# 2) índices desde las 4 SQLite
+php -d memory_limit=1G tools/json_to_sqlite.php \
+    peliculas.json series.json ./salida ./db   # 4º arg = BD anteriores
+```
+
+El 4º argumento activa la **fusión**: las filas cuyo `content_id` ya no
+aparece en los JSON se conservan (enlaces de scraping anterior). Para los IDs
+que sí están en el JSON manda el JSON, así que editar o borrar enlaces desde
+el panel tiene efecto.
+
+Desde el **panel administrativo** (pestaña GitHub → «Publicar catálogo en
+SQLite»): seleccionás los 2 JSON de tu PC, el panel los sube con la API de
+Contents (hasta 100 MB) y Actions genera el SQL. No hay backend ni hosting.
+
+## Regenerar los índices sueltos (legacy)
+
+```bash
 php tool/build_from_db.php ./db ./build/db
 
 # 3) sinopsis de series (una sola vez, TMDb) y merge en series.json
