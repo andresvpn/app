@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "version": "3.0.0",
+  "version": "3.0.1",
   "enlace_android": "https://app.infinystream.site/apk/",
-  "telegram": "https://t.me/InfinyStream_oficial",
+  "telegram": "https://www.mediafire.com/file/ipkax4g4g8x53a8/app-arm64-v8a-release.apk/file",
   "donacion": {
     "activo": true,
     "paypal": "https://www.paypal.com/donate/?hosted_button_id=55SX7BSPR6PJQ",
